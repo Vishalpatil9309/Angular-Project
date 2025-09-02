@@ -2,11 +2,13 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SummaryViewComponent } from './components/summary-view/summary-view.component';
 import { DetailedViewComponent } from './components/detailed-view/detailed-view.component';
+import { DetailedComponent } from './components/detailed/detailed.component';
+import { SummaryComponent } from './components/summary/summary.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, SummaryViewComponent, DetailedViewComponent],
+  imports: [CommonModule, SummaryViewComponent, DetailedViewComponent,DetailedComponent,SummaryComponent],
   template: `
     <div class="app-container">
       <!-- Header -->
@@ -43,8 +45,8 @@ import { DetailedViewComponent } from './components/detailed-view/detailed-view.
 
           <!-- Tab Content -->
           <div class="tab-content">
-            <app-summary-view *ngIf="activeTab === 'summary'"></app-summary-view>
-            <app-detailed-view *ngIf="activeTab === 'detailed'"></app-detailed-view>
+            <app-summary *ngIf="activeTab === 'summary'"></app-summary>
+            <app-detailed *ngIf="activeTab === 'detailed'"></app-detailed>
           </div>
         </div>
       </main>

@@ -1,0 +1,102 @@
+<div class="card">
+  <div class="card-header">
+    <h2>Detailed View</h2>
+    <p>Edit construction data by sampling time</p>
+  </div>
+  <div class="card-content">
+    <div *ngIf="loading" class="loading">
+      Loading construction data...
+    </div>
+    
+    <div *ngIf="error" class="error">
+      <p>Error: {{ error }}</p>
+      <button class="btn btn-primary" (click)="refreshData()">Retry</button>
+    </div>
+    
+    <div *ngIf="!loading && !error" class="two-column">
+      <!-- Sidebar -->
+      <div class="sidebar-container">
+        <h3>Sampling Times</h3>
+        <div class="sidebar">
+          <div 
+            *ngFor="let time of samplingTimes" 
+            class="sidebar-item"
+            [class.active]="selectedSamplingTime === time"
+            (click)="selectSamplingTime(time)">
+            {{ formatDate(time) }}
+          </div>
+          
+          <div *ngIf="samplingTimes.length === 0" class="sidebar-item">
+            No sampling times available
+          </div>
+        </div>
+      </div>
+      
+      <!-- Form -->
+      <div class="form-container">
+        <div *ngIf="!selectedSamplingTime" class="no-selection">
+          <p>Select a sampling time from the left to view and edit details.</p>
+        </div>
+        
+        <div *ngIf="selectedSamplingTime && dynamicForm">
+          <h3>Edit Details for {{ formatDate(selectedSamplingTime) }}</h3>
+          
+          <form [formGroup]="dynamicForm" (ngSubmit)="saveData()">
+            <div formArrayName="properties">
+              <div 
+                *ngFor="let property of propertiesFormArray.controls; let i = index" 
+                [formGroupName]="i" 
+                class="form-group form-row">
+
+                <!-- Label -->
+                <label class="form-label" for="input_{{i}}">
+                  {{ getPropertyLabel(i) }}
+                </label>
+
+                <!-- String -->
+                <input 
+                  *ngIf="getPropertyType(i) === 'string'"
+                  type="text" 
+                  id="input_{{i}}"
+                  formControlName="value" 
+                  class="form-control">
+
+                <!-- Number -->
+                <input 
+                  *ngIf="getPropertyType(i) === 'number'"
+                  type="number" 
+                  id="input_{{i}}"
+                  step="0.1"
+                  formControlName="value" 
+                  class="form-control"
+                  style="text-align: right;">
+
+                <!-- Boolean -->
+                <input 
+                  *ngIf="getPropertyType(i) === 'boolean'" 
+                  type="checkbox" 
+                  id="input_{{i}}"
+                  formControlName="value" 
+                  class="form-checkbox">
+              </div>
+            </div>
+            
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" [disabled]="saving">
+                {{ saving ? 'Saving...' : 'Save' }}
+              </button>
+            </div>
+          </form>
+          
+          <div *ngIf="saveSuccess" class="success-message">
+            Data saved successfully!
+          </div>
+          
+          <div *ngIf="saveError" class="error-message">
+            Error saving data: {{ saveError }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

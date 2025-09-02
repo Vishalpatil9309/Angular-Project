@@ -1,104 +1,21 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ConstructionDataService } from '../../services/construction-data.service';
-import { ConstructionObservation, SummaryViewItem } from '../../models/construction.model';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
+import { ConstructionObservation, SummaryViewItem } from 'src/app/models/construction.model';
+import { ConstructionDataService } from 'src/app/services/construction-data.service';
 
 @Component({
-  selector: 'app-summary-view',
+  selector: 'app-summary',
   standalone: true,
   imports: [CommonModule],
-  template: `
-    <div class="card">
-      <div class="card-header">
-        <h2>Summary View</h2>
-        <p>Construction project data overview</p>
-      </div>
-      <div class="card-content">
-        <div *ngIf="loading" class="loading">
-          Loading construction data...
-        </div>
-        
-        <div *ngIf="error" class="error">
-          <p>Error loading data: {{ error }}</p>
-          <button class="btn btn-primary" (click)="refreshData()">Retry</button>
-        </div>
-        
-        <div *ngIf="!loading && !error && summaryData.length > 0">
-          <table class="table">
-            <thead>
-              <tr>
-                <th>Sampling Time</th>
-                <th>Project Name</th>
-                <th>Construction Count</th>
-                <th>Is Construction Completed</th>
-                <th>Length of the road</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let item of summaryData">
-                <td>{{ formatDate(item.samplingTime) }}</td>
-                <td>{{ item.projectName || 'N/A' }}</td>
-                <td>{{ item.constructionCount ?? 'N/A' }}</td>
-                <td>
-                  <span [class]="getCompletionStatusClass(item.isConstructionCompleted)">
-                    {{ formatBoolean(item.isConstructionCompleted) }}
-                  </span>
-                </td>
-                <td>{{ formatLength(item.lengthOfRoad) }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        
-        <div *ngIf="!loading && !error && summaryData.length === 0" class="no-data">
-          <p>No construction data available.</p>
-        </div>
-      </div>
-    </div>
-  `,
-  styles: [`
-    .loading, .error, .no-data {
-      text-align: center;
-      padding: 40px 20px;
-      color: #666;
-    }
-    
-    .error {
-      color: #d32f2f;
-    }
-    
-    .error button {
-      margin-top: 16px;
-    }
-    
-    .status-completed {
-      color: #388e3c;
-      font-weight: 500;
-    }
-    
-    .status-not-completed {
-      color: #d32f2f;
-      font-weight: 500;
-    }
-    
-    .status-na {
-      color: #666;
-      font-style: italic;
-    }
-    
-    .table th {
-      background-color: #f5f5f5;
-      font-weight: 600;
-      color: #333;
-    }
-    
-    .table td {
-      vertical-align: middle;
-    }
-  `]
+  templateUrl: './summary.component.html',
+  styleUrl: './summary.component.css'
 })
-export class SummaryViewComponent implements OnInit, OnDestroy {
+// export class SummaryComponent {
+
+// }
+
+export class SummaryComponent implements OnInit, OnDestroy {
   summaryData: SummaryViewItem[] = [];
   loading = true;
   error: string | null = null;
