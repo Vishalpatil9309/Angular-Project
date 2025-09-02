@@ -1,14 +1,12 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SummaryViewComponent } from './components/summary-view/summary-view.component';
-import { DetailedViewComponent } from './components/detailed-view/detailed-view.component';
 import { DetailedComponent } from './components/detailed/detailed.component';
 import { SummaryComponent } from './components/summary/summary.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, SummaryViewComponent, DetailedViewComponent,DetailedComponent,SummaryComponent],
+  imports: [CommonModule,DetailedComponent,SummaryComponent],
   template: `
     <div class="app-container">
       <!-- Header -->
